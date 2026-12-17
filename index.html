@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Астрономия онлайн | Уроки для 10–11 классов</title>
+  <style>
+    :root { --ink:#233044; --teal:#18a88f; --paper:#fff; --page:#f3f6f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Tahoma,sans-serif; line-height:1.6; color:var(--ink); background:var(--page); }
+    header { padding:18px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:#fff; background:#26384f; }
+    h1 { margin:0; font-size:1.7rem; } nav ul { display:flex; gap:22px; margin:0; padding:0; list-style:none; }
+    nav a { color:#fff; text-decoration:none; font-weight:600; } nav a:hover { color:#67d9c5; }
+    button, input, textarea { font:inherit; }
+    main { max-width:1120px; margin:38px auto; padding:0 20px; display:grid; grid-template-columns:minmax(0,7fr) minmax(220px,3fr); gap:30px; }
+    h2,h3 { color:var(--ink); } article,.panel,#quiz { background:var(--paper); border:1px solid #dde5ec; border-radius:9px; box-shadow:0 4px 12px #26384f12; }
+    article { margin:18px 0 24px; padding:20px; } article header { display:block; margin:-20px -20px 12px; padding:15px 20px 8px; border-radius:9px 9px 0 0; color:var(--ink); background:var(--paper); }
+    article h3 { margin:0; color:var(--teal); }
+    article time { color:#738093; font-size:.85rem; }
+    .article-text.short { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .read-more-btn,.theme-btn { border:0; color:var(--teal); background:none; cursor:pointer; font-weight:700; }
+    article footer { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; color:#738093; }
+    .like-btn { padding:5px 12px; border:1px solid #ccd6e0; border-radius:5px; background:#edf2f7; cursor:pointer; }
+    .panel { padding:20px; border-left:5px solid var(--teal); background:#e8f7f3; } .panel h3:first-child { margin-top:0; }
+    .form { margin:18px 0 24px; padding:20px; background:var(--paper); border:1px solid #dde5ec; border-radius:9px; }
+    label { display:block; margin-top:10px; font-weight:600; }
+    input,textarea { width:100%; margin-top:5px; padding:10px; border:1px solid #cbd6df; border-radius:5px; }
+    .submit { width:100%; margin-top:12px; padding:10px; border:0; border-radius:5px; color:#fff; background:#26384f; cursor:pointer; font-weight:700; }
+    .search { width:100%; margin-bottom:5px; }
+    #quiz { padding:22px; margin-top:30px; } .question { margin-bottom:18px; } .question p { margin-bottom:8px; font-weight:600; }
+    .answer { margin:3px 5px 3px 0; padding:7px 12px; border:1px solid #ccd6e0; border-radius:5px; background:#edf2f7; cursor:pointer; }
+    .answer.correct { border-color:#27ae60; color:#fff; background:#2ecc71; } .answer.wrong { border-color:#c0392b; color:#fff; background:#e74c3c; }
+    #quizResult { color:var(--teal); font-weight:700; }
+    body.dark { --ink:#edf1f7; --page:#171727; --paper:#24243a; } body.dark header,body.dark footer { background:#11111c; }
+    body.dark .panel { background:#444960; } body.dark input,body.dark textarea { color:#fff; background:#171727; border-color:#596079; }
+    body.dark .answer,body.dark .like-btn { color:#fff; background:#596079; }
+    body > footer { margin-top:40px; padding:20px; color:#fff; text-align:center; background:#26384f; }
+    @media (max-width:800px) { header { align-items:flex-start; flex-direction:column; } nav ul { flex-wrap:wrap; } main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Астрономия онлайн</h1>
+    <nav><ul><li><a href="#lessons">Уроки</a></li><li><a href="#quiz">Проверь себя</a></li><li><a href="#about">О проекте</a></li><li><button class="theme-btn" id="themeBtn">Тёмная тема</button></li></ul></nav>
+  </header>
+  <main>
+    <section id="lessons">
+      <h2>Уроки астрономии</h2>
+      <form class="form" id="addArticleForm">
+        <h3>Добавить новый урок</h3>
+        <label for="postTitle">Тема урока:</label><input id="postTitle" required minlength="5" placeholder="Например: Кометы и метеоры">
+        <label for="postText">Содержание урока:</label><textarea id="postText" rows="4" required minlength="20" placeholder="Опишите тему урока…"></textarea>
+        <label for="postTags">Теги (через пробел):</label><input id="postTags" placeholder="Например: #кометы #солнечная-система">
+        <button class="submit" type="submit">Опубликовать урок</button>
+      </form>
+      <input class="search" id="searchInput" type="search" placeholder="Введите тему урока для поиска…">
+      <div id="postsContainer"></div>
+      <section id="quiz">
+        <h2>Проверь себя</h2>
+        <div class="question" data-answer="2"><p>1. Какая планета Солнечной системы самая большая?</p><button class="answer">Земля</button><button class="answer">Сатурн</button><button class="answer">Юпитер</button></div>
+        <div class="question" data-answer="0"><p>2. Что происходит с Солнцем в конце его жизни?</p><button class="answer">Станет белым карликом</button><button class="answer">Взорвётся сверхновой</button><button class="answer">Превратится в чёрную дыру</button></div>
+        <div class="question" data-answer="1"><p>3. Что доказывает существование тёмной материи?</p><button class="answer">Цвет галактик</button><button class="answer">Скорости вращения звёзд</button><button class="answer">Свечение планет</button></div>
+        <div class="question" data-answer="1"><p>4. Самая горячая планета Солнечной системы — это…</p><button class="answer">Меркурий</button><button class="answer">Венера</button><button class="answer">Марс</button></div>
+        <div class="question" data-answer="2"><p>5. Сколько процентов массы Вселенной составляет обычное вещество?</p><button class="answer">Около 95%</button><button class="answer">Около 50%</button><button class="answer">Около 5%</button></div>
+        <p id="quizResult"></p>
+      </section>
+    </section>
+    <aside class="panel" id="about">
+      <h3>О проекте</h3><p>Учебный портал по астрономии для учащихся 10–11 классов.</p>
+      <h3>Факт дня</h3><p>Свет от Солнца летит до Земли 8 минут 20 секунд.</p>
+      <h3>Совет</h3><p>Начните с урока о Солнечной системе, затем переходите к звёздам и галактикам.</p>
+    </aside>
+  </main>
+  <footer><p>© 2026 Астрономия онлайн. Учебный проект.</p></footer>
+  <script>
+    const articles=[
+      {id:1,title:"Солнечная система: от Меркурия до Нептуна",date:"1 сентября 2026",iso:"2026-09-01",tags:"#солнечная-система #планеты",likes:0,text:"Восемь планет вращаются вокруг Солнца по эллиптическим орбитам. Внутренние планеты — Меркурий, Венера, Земля и Марс — каменные и небольшие. Внешние — Юпитер, Сатурн, Уран и Нептун — гиганты.\n\nМежду Марсом и Юпитером расположен пояс астероидов, а за Нептуном — пояс Койпера с карликовыми планетами."},
+      {id:2,title:"Жизненный цикл звёзд",date:"10 сентября 2026",iso:"2026-09-10",tags:"#звёзды #сверхновые",likes:0,text:"Звёзды рождаются в молекулярных облаках из газа и пыли. В их ядрах запускается термоядерный синтез.\n\nМассивные звёзды могут завершить жизнь взрывом сверхновой, оставив нейтронную звезду или чёрную дыру."},
+      {id:3,title:"Галактики и тёмная материя",date:"20 сентября 2026",iso:"2026-09-20",tags:"#галактики #космология",likes:0,text:"Млечный Путь — спиральная галактика с сотнями миллиардов звёзд. В её центре находится сверхмассивная чёрная дыра Стрелец A*.\n\nТёмная материя составляет большую часть массы Вселенной, но не излучает свет."}
+    ];
+    const container=document.getElementById("postsContainer"), search=document.getElementById("searchInput");
+    const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    function render(list){
+      container.innerHTML=list.length?list.map(a=>`<article data-id="${a.id}"><header><h3>${esc(a.title)}</h3><time datetime="${esc(a.iso)}">${esc(a.date)}</time></header><div class="article-text short">${a.text.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div><button class="read-more-btn">Читать далее</button><footer><p>Теги: ${esc(a.tags)}</p><button class="like-btn">👍 <span>${a.likes}</span></button></footer></article>`).join(""):"<p>Ничего не найдено</p>";
+    }
+    render(articles);
+    search.addEventListener("input",()=>{const q=search.value.toLowerCase().trim();render(articles.filter(a=>(a.title+" "+a.text+" "+a.tags).toLowerCase().includes(q)));});
+    document.getElementById("addArticleForm").addEventListener("submit",e=>{
+      e.preventDefault();const t=document.getElementById("postTitle"),x=document.getElementById("postText"),g=document.getElementById("postTags");
+      if(t.value.trim().length<5||x.value.trim().length<20)return alert("Пожалуйста, заполните тему и содержание корректно.");
+      articles.unshift({id:Date.now(),title:t.value.trim(),text:x.value.trim(),tags:g.value.trim()||"#астрономия",likes:0,date:new Date().toLocaleDateString("ru-RU"),iso:new Date().toISOString().slice(0,10)});
+      e.target.reset();render(articles);
+    });
+    container.addEventListener("click",e=>{
+      const more=e.target.closest(".read-more-btn"),like=e.target.closest(".like-btn");
+      if(more){const text=more.previousElementSibling;text.classList.toggle("short");more.textContent=text.classList.contains("short")?"Читать далее":"Свернуть";}
+      if(like){const art=like.closest("article"),a=articles.find(x=>x.id==art.dataset.id);a.likes++;like.querySelector("span").textContent=a.likes;like.style.background="#e74c3c";like.style.color="#fff";}
+    });
+    const theme=document.getElementById("themeBtn");
+    theme.addEventListener("click",()=>{document.body.classList.toggle("dark");theme.textContent=document.body.classList.contains("dark")?"Светлая тема":"Тёмная тема";});
+    let answered=0,correct=0;
+    document.querySelectorAll(".question").forEach(q=>{
+      const index=+q.dataset.answer,buttons=q.querySelectorAll(".answer");
+      buttons.forEach((b,i)=>b.addEventListener("click",()=>{
+        if(q.dataset.done)return;q.dataset.done="1";
+        b.classList.add(i===index?"correct":"wrong");if(i!==index)buttons[index].classList.add("correct");
+        answered++;if(i===index)correct++;
+        if(answered===document.querySelectorAll(".question").length)document.getElementById("quizResult").textContent=`Правильных ответов: ${correct} из 5.`;
+      }));
+    });
+  </script>
+</body>
+</html>
